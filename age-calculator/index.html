@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Age calculator</title>
+</head>
+<body style="font-family:Tahoma,Geneva,sans-serif">
+
+<!-- {fname}, {lname} and {greet} are placeholders to fill in. -->
+<p>Hy {fname} {lname},</p>
+<p style="font-size:22px">{greet}</p>
+
+<!-- Birth date, as YYYY-MM-DD -->
+<p id="dob" style="font-size:13px">2021-05-13</p>
+<p id="age"></p>
+<p id="next-birthday"></p>
+
+<script>
+/** Returns the age in years, months and days, plus days to the next birthday. */
+function calculateAge(birthDate, today) {
+  const year = birthDate.getFullYear();
+  const month = birthDate.getMonth();
+  const day = birthDate.getDate();
+
+  // Date `count` months after birth, limited to the last day of shorter months.
+  // UTC avoids daylight-saving shifts when counting days.
+  const monthsAfterBirth = (count) => {
+    const lastDay = new Date(Date.UTC(year, month + count + 1, 0)).getUTCDate();
+    return Date.UTC(year, month + count, Math.min(day, lastDay));
+  };
+
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const now = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+
+  let months = (today.getFullYear() - year) * 12 + today.getMonth() - month;
+  if (monthsAfterBirth(months) > now) months--;
+  const years = Math.floor(months / 12);
+
+  return {
+    years: years,
+    months: months % 12,
+    days: (now - monthsAfterBirth(months)) / DAY_MS,
+    daysToNextBirthday: (monthsAfterBirth((years + 1) * 12) - now) / DAY_MS,
+  };
+}
+
+const [year, month, day] = document.getElementById("dob").textContent.trim().split("-").map(Number);
+const age = calculateAge(new Date(year, month - 1, day), new Date());
+
+document.getElementById("age").textContent =
+  `${age.years} years, ${age.months} months, and ${age.days} days`;
+document.getElementById("next-birthday").textContent =
+  `${age.daysToNextBirthday} days left for your next birthday`;
+</script>
+
+</body>
+</html>
