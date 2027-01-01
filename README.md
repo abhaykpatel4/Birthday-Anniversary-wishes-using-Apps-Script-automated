@@ -34,7 +34,7 @@ I created this project because I kept forgetting to wish my friends & family ðŸ˜
 | G | Anniversary date |
 | H | Not used by the script |
 | I | Email address |
-| J | Send flag: `1` to send, `0` or blank to stop |
+| J | Send flag: `1` to send, `0` or blank to skip |
 | K | Greeting line |
 | L | Message (optional) |
 | M | Event type: `Birthday` or `Anniversary` |
@@ -44,5 +44,5 @@ I created this project because I kept forgetting to wish my friends & family ðŸ˜
 ## Good to know
 
 - **The script doesn't check dates.** It emails every flagged row on every run, so column J should be `1` only on the day itself, for example through a formula.
-- **It stops at the first row flagged `0` or blank.** Keep the rows to send at the top.
+- **It skips rows flagged `0` or blank**, so flagged rows can be anywhere in the list.
 - **It reads rows 2 to 32.** Change `LAST_ROW` for a longer list.
