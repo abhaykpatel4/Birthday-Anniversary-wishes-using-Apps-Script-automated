@@ -45,4 +45,4 @@ I created this project because I kept forgetting to wish my friends & family ðŸ˜
 
 - **The script doesn't check dates.** It emails every flagged row on every run, so column J should be `1` only on the day itself, for example through a formula.
 - **It skips rows flagged `0` or blank**, so flagged rows can be anywhere in the list.
-- **It reads rows 2 to 32.** Change `LAST_ROW` for a longer list.
+- **It reads every row from row 2 down**, and skips rows without an email address.

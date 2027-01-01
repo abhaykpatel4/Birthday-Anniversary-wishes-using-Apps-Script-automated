@@ -9,7 +9,6 @@ const TEMPLATE_FILE = "MailBody";
 const BCC_EMAIL = ""; // Optional: your own address, to get a copy of every email.
 
 const FIRST_ROW = 2;
-const LAST_ROW = 32;
 
 // Column numbers in the contacts sheet (A = 1).
 const COL = {
@@ -28,13 +27,15 @@ const COL = {
   IMAGE_URL: 15,
 };
 
-/** Emails each flagged contact, skipping rows flagged 0 or blank. */
+/** Emails each flagged contact, skipping rows flagged 0 or blank, or with no email address. */
 function main() {
   const sheet = getSheet(CONTACTS_SHEET);
+  const lastRow = sheet.getLastRow();
 
-  for (let row = FIRST_ROW; row <= LAST_ROW; row++) {
+  for (let row = FIRST_ROW; row <= lastRow; row++) {
     const contact = readContact(sheet, row);
     if (contact.sendFlag == 0) continue; // Loose on purpose: a blank cell also equals 0.
+    if (!contact.email) continue;
 
     sendWish(contact);
     logWish(contact, "Done");
