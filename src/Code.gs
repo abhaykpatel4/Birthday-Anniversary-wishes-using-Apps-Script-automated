@@ -28,13 +28,13 @@ const COL = {
   IMAGE_URL: 15,
 };
 
-/** Emails each flagged contact, stopping at the first row flagged 0 or blank. */
+/** Emails each flagged contact, skipping rows flagged 0 or blank. */
 function main() {
   const sheet = getSheet(CONTACTS_SHEET);
 
   for (let row = FIRST_ROW; row <= LAST_ROW; row++) {
     const contact = readContact(sheet, row);
-    if (contact.sendFlag == 0) return; // Loose on purpose: a blank cell also equals 0.
+    if (contact.sendFlag == 0) continue; // Loose on purpose: a blank cell also equals 0.
 
     sendWish(contact);
     logWish(contact, "Done");
